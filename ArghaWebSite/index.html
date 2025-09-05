@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KODE & RISE - Unlock Every Service</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="script.js">
+
+    <!-- Firebase App (the core SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+
+    <style>
+        body {
+            margin: 0;
+            background: #181A1B;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        header {
+            background: #1012144a;
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #0272f3;
+            letter-spacing: 2px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 32px;
+            font-weight: 300;
+            position: relative;
+            font-size: 1rem;
+        }
+        
+        nav a:after {
+            content: "";
+            display: block;
+            height: 2px;
+            width: 0;
+            background: #0272f3;
+            transition: width .3s;
+            margin-top: 5px;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(120deg, #0272f3 0%, #24243e 100%);
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        
+        .hero p {
+            color: #defae6;
+            font-size: 1.18rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        
+        .hero .cta-btn {
+            background: #0272f3;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 38px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.22s;
+        }
+        
+        .hero .cta-btn:hover {
+            background: #0272f3;
+        }
+        
+        section {
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            color: #0272f3;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        .service-block {
+            background: #22252A;
+            border-radius: 14px;
+            padding: 36px 24px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(30, 30, 50, .06);
+            transition: transform .2s;
+        }
+        
+        .service-block:hover {
+            transform: translateY(-6px) scale(1.03);
+        }
+        
+        .service-title {
+            color: #0272f3;
+            font-size: 1.13rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .service-desc {
+            font-size: 0.98rem;
+            color: #D3D3D3;
+        }
+        
+        .team-wrap {
+            display: flex;
+            flex-direction: row;
+            gap: 32px;
+            /* space between cards */
+            justify-content: center;
+            align-items: flex-start;
+            margin: 40px auto;
+            width: 100%;
+            flex-wrap: nowrap;
+            /* keep in a single line, no wrapping */
+        }
+        
+        .team-card {
+            background: #22252A;
+            border-radius: 22px;
+            width: 270px;
+            min-height: 420px;
+            box-shadow: 0 2px 24px #0004;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 0 24px 0;
+        }
+        
+        .team-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            display: block;
+            box-shadow: 0 2px 12px rgba(30, 30, 50, 0.12);
+        }
+        
+        .team-card h3 {
+            margin: 0;
+            color: #e4e8ec;
+            font-size: 1.00rem;
+        }
+        
+        .team-card p {
+            margin: 6px 0 0 0;
+            color: #0272f3cc;
+            font-size: 0.96rem;
+        }
+        
+        .testimonial-section {
+            background: #1a1a1a;
+            color: #0272f3cc;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        /* BLOG SECTION */
+        
+        .blog-section {
+            background: #1a1a1a;
+            padding: 80px 20px;
+            color: #fff;
+        }
+        
+        .blog-section .section-title {
+            text-align: center;
+            color: #0272f3cc;
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+        
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        .blog-card {
+            background: #22252A;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .blog-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .blog-card .blog-content {
+            padding: 20px;
+        }
+        
+        .blog-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        
+        .blog-card p {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        /* Blog / Photo card fade-in animation and hover effect */
+        
+        .blog-card {
+            background: #22252A;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s, box-shadow 0.4s, opacity 0.7s;
+            opacity: 0;
+            transform: translateY(35px) scale(0.97);
+            box-shadow: 0 2px 12px rgba(17, 17, 18, 0.12);
+        }
+        /* Triggered by JS */
+        
+        .blog-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            box-shadow: 0 8px 22px #0272f344;
+        }
+        /* On hover: pop up and glow */
+        
+        .blog-card:hover {
+            transform: translateY(-12px) scale(1.04);
+            box-shadow: 0 16px 36px #0272f3cc;
+        }
+        
+        .blog-card img {
+            transition: transform 0.4s;
+        }
+        
+        .blog-card:hover img {
+            transform: scale(1.08) rotate(-3deg);
+        }
+        
+        .blog-card .read-more {
+            color: #0272f3cc;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-form {
+            background: #202429;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 36px 30px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            background: #191b20;
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .contact-form button {
+            background: #0272f3cc;
+            color: #fff;
+            border: none;
+            border-radius: 22px;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .contact-form button:hover {
+            background: #0272f3cc;
+        }
+        
+        footer {
+            background: #141518;
+            color: #0272f3cc;
+            text-align: center;
+            font-size: 0.98rem;
+            padding: 27px 10px;
+        }
+        
+        .footer-social a {
+            display: inline-block;
+            margin: 0 12px;
+            color: #0272f3cc;
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-social a:hover {
+            color: #fff;
+        }
+        
+        @media (max-width: 700px) {
+            header,
+            section {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .team-wrap {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="#home"><img src="Kode & Rise (2).png" alt="Kode & Rise Logo" class="logo-img" /></a>
+        </div>
+        <nav class="top-nav">
+            <a href="#home">Home</a>
+            <a href="about.html">About</a>
+            <a href="#services">Services</a>
+            <a href="#blog">Blog</a>
+            <a href="#Team">Team</a>
+            <a href="jibanjapon.html">Jibon Japan</a>
+            <a href="#contact">Contact</a>
+
+
+        </nav>
+    </header>
+
+
+    <section class="hero" id="home">
+        <h1>
+            <bold>Unlock All Digital Services</bold>
+        </h1>
+        <p>Your one-stop platform for web design, app development, IT support, hosting, content, advertising, and cloud solutions. Seamless, secure, outcome-driven digital growth.</p>
+        <a href="#contact"><button class="cta-btn">Get Started</button></a>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Digital Services Hub</h2>
+        <div class="services-grid">
+            <div class="service-block">
+                <div class="service-title">Website & App Development</div>
+                <div class="service-desc">Custom, responsive web and app solutions tailored for your business goals.</div>
+            </div>
+            <div class="service-block">
+                <div class="service-title">Digital Marketing</div>
+                <div class="service-desc">SEO, SEM, Ads, Social Strategy for maximum reach and ROI.</div>
+            </div>
+            <div class="service-block">
+                <div class="service-title">IT Support & Consulting</div>
+                <div class="service-desc">24/7 IT helpdesk, strategic consulting, cybersecurity, audit & compliance.</div>
+            </div>
+            <div class="service-block">
+                <div class="service-title">Cloud & Hosting</div>
+                <div class="service-desc">Fast, scalable cloud infrastructure and managed hosting, including migration.</div>
+            </div>
+            <div class="service-block">
+                <div class="service-title">Content & Creative</div>
+                <div class="service-desc">Copywriting, video production, creative design, branding and more.</div>
+            </div>
+            <div class="service-block">
+                <div class="service-title">Enterprise Integrations</div>
+                <div class="service-desc">Connect all your tools: CRM, ERP, Payments, Analytics – for true business synergy.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <p style="max-width:700px;margin:0 auto; text-align:center;">
+            AllAccess Digital connects you with every digital service your business needs under one login and one trusted team.
+        </p>
+    </section>
+
+    <section class="testimonial-section">
+        <h2>What Clients Say</h2>
+        <p>– A Satisfied Customer</p>
+        <div class="gallery-slider">
+            <div class="gallery-row">
+                <!-- Original cards -->
+                <div class="photo-card"><img src="image1.jpg" alt=""></div>
+                <div class="photo-card"><img src="image2.jpg" alt=""></div>
+                <div class="photo-card"><img src="image3.jpg" alt=""></div>
+                <div class="photo-card"><img src="image4.jpg" alt=""></div>
+                <div class="photo-card"><img src="image5.jpg" alt=""></div>
+                <div class="photo-card"><img src="image6.jpg" alt=""></div>
+
+                <!-- Duplicate cards -->
+                <div class="photo-card"><img src="image1.jpg" alt=""></div>
+                <div class="photo-card"><img src="image2.jpg" alt=""></div>
+                <div class="photo-card"><img src="image3.jpg" alt=""></div>
+                <div class="photo-card"><img src="image4.jpg" alt=""></div>
+                <div class="photo-card"><img src="image5.jpg" alt=""></div>
+                <div class="photo-card"><img src="image6.jpg" alt=""></div>
+            </div>
+        </div>
+
+        </div>
+
+    </section>
+    <section id="Team">
+        <h2 class="section-title">Our People</h2>
+        <div class="team-wrap">
+            <div class="team-card">
+                <img src="ChatGPT Image Jul 2, 2025, 03_59_49 PM.png" alt="">
+                <h2>RINI CHAKRABORTY</h2>
+                <p>CEO & MARKETING EXPERT</p>
+            </div>
+            <div class="team-card">
+                <img src="ChatGPT Image Jul 2, 2025, 04_38_11 PM.png" alt="">
+                <h2>ARGHA KAMAL SAHA</h2>
+                <p>Cloud Operations Lead</p>
+            </div>
+            <div class="team-card">
+                <img src="ChatGPT Image Jul 2, 2025, 03_55_59 PM.png" alt="">
+                <h2>PRADIPTA CHAKRABORTY</h2>
+                <br>
+                <p>CREATIVE EXPERT</p>
+            </div>
+        </div>
+
+        </div>
+    </section>
+    <!-- BLOG SECTION -->
+    <section id="blog" class="blog-section">
+        <h2 class="section-title">From Our Blog</h2>
+        <div class="blog-container">
+            <article class="blog-card">
+                <img src="pexels-pixabay-262508.jpg">
+                <div class="blog-content">
+                    <h3>Top 5 Digital Marketing Trends in 2025</h3>
+                    <p>Stay ahead with innovative strategies shaping the future of marketing.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="pexels-pixabay-267389.jpg">
+                <div class="blog-content">
+                    <h3>How to Build a High-Converting Website</h3>
+                    <p>Key design and UX tips to turn clicks into customers, fast.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <img src="pexels-plann-2999237-4549414.jpg">
+                <div class="blog-content">
+                    <h3>Mastering SEO: 10 Tips for 2025</h3>
+                    <p>Boost your organic rankings and attract more customers with these proven steps.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <form id="contactForm" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <input type="text" name="contactnumber" placeholder="Your Contact Number" required />
+            <textarea name="message" placeholder="What do you need?" rows="5" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+        <p id="formStatus" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
+    </section>
+
+    <script src="contact.js"></script>
+
+
+
+    <footer>
+        <div>
+            <span class="footer-social">
+        <a href="https://www.instagram.com/kodeandrise2025?igsh=ZTJrM2ZzcWpubHZl"><i class="fa-brands fa-square-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/kode-and-rise"><i class="fa-brands fa-square-linkedin"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61578062126766"><i class="fa-brands fa-square-facebook"></i></a>
+        <a href="https://wa.me/919876543210"><i class="fa-brands fa-square-whatsapp"></i></a>
+      </span>
+            <br>
+            <span><i class="fa-solid fa-location-dot"></i> New Bidyasagar Park, Saranya Nibas, Kolkata – 700142</span>
+            <br><br> &copy; 2025 KODE AND RISE – Seamless Digital Solutions
+        </div>
+    </footer>
+</body>
+
+</html>ooter>
+</body>
+
+</html>
